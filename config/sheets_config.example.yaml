@@ -1,0 +1,52 @@
+# Copy this file to config/sheets_config.yaml (gitignored) and set your real spreadsheet_id.
+# Store your Google Service Account JSON outside the repository (see credentials_default_path).
+
+spreadsheet_id: "YOUR_GOOGLE_SPREADSHEET_ID_HERE"
+target_sheet_name: "Editorial Log"
+header_row: 2
+data_start_row: 3
+timezone: "Asia/Jakarta"
+date_format: "%d/%m/%Y"
+# RAW_LITERAL writes dates as exact strings so en_US spreadsheets never flip DD/MM/YYYY into MM/DD/YYYY.
+date_write_mode: "RAW_LITERAL"
+default_author: "EDITOR_A"
+
+site_rotation_block_size: 3
+site_rotation_order:
+  - "Acme Industrial"
+  - "Nordic Materials"
+  - "Aurora Machinery"
+
+credentials_default_path: "~/.config/contentops-publisher/service_account.json"
+credentials_env_var: "CONTENTOPS_GOOGLE_CREDS"
+
+no_column: "A"
+data_start_col: "B"
+data_end_col: "F"
+
+columns:
+  - index: 1
+    letter: "B"
+    name: "Article URL"
+  - index: 2
+    letter: "C"
+    name: "Article Title"
+  - index: 3
+    letter: "D"
+    name: "Site Name"
+  - index: 4
+    letter: "E"
+    name: "Author"
+  - index: 5
+    letter: "F"
+    name: "Published Date"
+
+dropdowns:
+  Site:
+    - "Acme Industrial"
+    - "Nordic Materials"
+    - "Aurora Machinery"
+  Author:
+    - "EDITOR_A"
+    - "EDITOR_B"
+    - "EDITOR_C"
