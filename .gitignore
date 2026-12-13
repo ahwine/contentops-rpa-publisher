@@ -1,0 +1,30 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime state and generated batches
+data/
+batches/
+output/
+
+# Secrets, tokens, and live site configs (never commit)
+.env
+.env.*
+*service_account*.json
+*client_secret*.json
+*token*.json
+*credentials*.json
+!config/credentials.example.json
+
+config/sites.yaml
+config/sheets_config.yaml
+templates/seo_footers.json
+templates/seo_footers_checksums.sha256
+*.bak
