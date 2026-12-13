@@ -1,0 +1,40 @@
+# Character compatibility rules for article titles and main body paragraphs.
+# Immutable SEO footers and whitelisted SKU/model patterns are excluded from these checks.
+
+forbidden_symbols:
+  - symbol: "m³"
+    replacement: "cubic meters"
+  - symbol: "m²"
+    replacement: "square meters"
+  - symbol: "cm²"
+    replacement: "square centimeters"
+  - symbol: "mm²"
+    replacement: "square millimeters"
+  - symbol: "±"
+    replacement: "approximately"
+  - symbol: "°C"
+    replacement: "degrees Celsius"
+  - symbol: "°F"
+    replacement: "degrees Fahrenheit"
+  - symbol: "°"
+    replacement: "degrees"
+  - symbol: "×"
+    replacement: "by"
+  - symbol: "Ø"
+    replacement: "diameter"
+  - symbol: "%"
+    replacement: "percent"
+  - symbol: "≤"
+    replacement: "less than or equal to"
+  - symbol: "≥"
+    replacement: "greater than or equal to"
+  - symbol: "–"
+    replacement: "to"
+  - symbol: "—"
+    replacement: "comma or clause break"
+
+product_code_whitelist_patterns:
+  - '\bSKU-\d+\b'
+  - '\bMOD-\d+(?:/\d+)?\b'
+  - '\bISO-\d+\b'
+  - '\bSERIES-[A-Z0-9-]+\b'
