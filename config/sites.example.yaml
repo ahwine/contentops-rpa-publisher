@@ -1,0 +1,126 @@
+# Copy this file to config/sites.yaml (gitignored) and adjust it for your target sites.
+# Passwords and API tokens never belong in this file; store them in ~/.config/contentops-publisher/credentials.json.
+
+defaults:
+  post_submit_idle_seconds: 10
+  human_action_delay_ms: 400
+  crawl_request_delay_seconds: 1.5
+  max_image_size_kb: 300
+  reject_transparent_images: true
+  body_paragraphs_count: 2
+  min_words: 95
+  max_words: 160
+  ideal_min_words: 100
+  ideal_max_words: 150
+
+sites:
+  # 1. Legacy or custom PHP/Laravel/Yii admin panel automated via Playwright RPA
+  acme_industrial:
+    report_name: "Acme Industrial"
+    adapter: "generic_browser_rpa"
+    domain: "acme-industrial.example.com"
+    base_url: "https://acme-industrial.example.com"
+    languages: ["id", "en"]
+    report_title_language: "en"
+    image_rule: "official_domain_only"
+    image_orientation: "horizontal"
+    allowed_image_domains:
+      - "acme-industrial.example.com"
+      - "www.acme-industrial.example.com"
+    article_url_template: "https://acme-industrial.example.com/{lang}/blog/detail/id/{id}"
+    article_url_templates:
+      en: "https://acme-industrial.example.com/en/blog/detail/id/{id}"
+      id: "https://acme-industrial.example.com/id/blog/detail/id/{id}"
+    footer_keys:
+      en: "acme_en"
+      id: "acme_id"
+    rpa:
+      create_url: "https://acme-industrial.example.com/admin/blog/create"
+      login:
+        username_selector: "input[name='LoginForm[username]'], input[type='email'], input[type='text']"
+        password_selector: "input[name='LoginForm[password]'], input[type='password']"
+        submit_selector: "form button[type='submit'], input[type='submit']"
+      date_fields:
+        mode: "single_input"
+        selector: "#Date_input"
+        format: "%Y-%m-%d %H:%M:%S"
+      multilang:
+        enabled: true
+        tab_selector: "a.pj-form-langbar-item"
+        title_selector_template: "#BlogDescription_{lang}_title"
+        content_selector_template: "#BlogDescription_{lang}_content"
+      extra_fields:
+        - selector: "#Blog_topic_id"
+          action: "select"
+          value: "2"
+          fallback_label: "Articles"
+          optional: true
+        - selector: "#Blog_external_link"
+          action: "clear"
+          optional: true
+      image_input_selector: "#Blog_image"
+      status_selector: "#Blog_active"
+      status_value: "1"
+      submit_selector: "button.btn.btn-primary[type='submit'], button[name='yt0'], form button[type='submit']"
+
+  # 2. WordPress corporate blog published via WordPress REST API v2
+  nordic_materials:
+    report_name: "Nordic Materials"
+    adapter: "wordpress_rest"
+    domain: "nordic-materials.example.com"
+    base_url: "https://nordic-materials.example.com"
+    languages: ["en"]
+    report_title_language: "en"
+    post_submit_idle_seconds: 2
+    image_rule: "whitelisted_external_priority_with_official_fallback"
+    image_orientation: "horizontal"
+    allow_ai_generated_images: false
+    allowed_image_domains:
+      - "nordic-materials.example.com"
+      - "www.nordic-materials.example.com"
+    allowed_external_image_domains:
+      - "pexels.com"
+      - "unsplash.com"
+      - "pixabay.com"
+      - "pixnio.com"
+    article_url_template: "https://nordic-materials.example.com/?p={id}"
+    footer_keys:
+      en: "nordic_en"
+    wordpress:
+      api_base: "https://nordic-materials.example.com/wp-json/wp/v2"
+      status: "publish"
+      upload_featured_media: true
+      default_categories: [4]
+
+  # 3. Headless or custom JSON REST CMS (Strapi / Directus / custom Node or Laravel API)
+  aurora_machinery:
+    report_name: "Aurora Machinery"
+    adapter: "rest_json_api"
+    domain: "aurora-machinery.example.com"
+    base_url: "https://aurora-machinery.example.com"
+    languages: ["en"]
+    report_title_language: "en"
+    post_submit_idle_seconds: 1
+    image_rule: "official_domain_only"
+    image_orientation: "horizontal"
+    allowed_image_domains:
+      - "aurora-machinery.example.com"
+      - "cdn.aurora-machinery.example.com"
+    article_url_template: "https://aurora-machinery.example.com/articles/{id}"
+    footer_keys:
+      en: "aurora_en"
+    rest_api:
+      media_endpoint: "https://aurora-machinery.example.com/api/upload"
+      media_file_field: "files"
+      media_id_json_path: "0.id"
+      posts_endpoint: "https://aurora-machinery.example.com/api/articles"
+      static_fields:
+        data.published: true
+      field_mapping:
+        title: "data.title"
+        content_html: "data.content"
+        slug: "data.slug"
+        media_id: "data.cover"
+        published_at: "data.publishedAt"
+      response_id_json_path: "data.id"
+      response_url_json_path: "data.url"
