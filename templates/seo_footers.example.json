@@ -1,0 +1,30 @@
+{
+  "acme_en": {
+    "site_key": "acme_industrial",
+    "language": "en",
+    "paragraphs": [
+      "Explore technical packaging specifications and custom molding services at [Acme Industrial](https://acme-industrial.example.com/en/products) or contact our engineering desk via [Acme Support](https://acme-industrial.example.com/en/contact)."
+    ]
+  },
+  "acme_id": {
+    "site_key": "acme_industrial",
+    "language": "id",
+    "paragraphs": [
+      "Pelajari spesifikasi kemasan industri dan layanan cetak khusus melalui [Katalog Acme Industrial](https://acme-industrial.example.com/id/products) atau hubungi tim teknis di [Layanan Pelanggan Acme](https://acme-industrial.example.com/id/contact)."
+    ]
+  },
+  "nordic_en": {
+    "site_key": "nordic_materials",
+    "language": "en",
+    "paragraphs": [
+      "Review architectural surface datasheets on [Nordic Materials Catalogue](https://nordic-materials.example.com/catalogue) and request project samples through [Nordic Specification Support](https://nordic-materials.example.com/contact)."
+    ]
+  },
+  "aurora_en": {
+    "site_key": "aurora_machinery",
+    "language": "en",
+    "paragraphs": [
+      "Browse heavy equipment configurations and spare part references on [Aurora Machinery Products](https://aurora-machinery.example.com/products) or schedule field maintenance at [Aurora Service Desk](https://aurora-machinery.example.com/service)."
+    ]
+  }
+}
